@@ -14,7 +14,6 @@
 
 BOMTOOL?=	bomtool
 JSONLDDIR?=	${SBOMDIR}/spdx-3.0.1
-SBOMBASE?=	FreeBSD-
 SBOMDATA?=	Makefile.sbom
 SBOMDIR?=	/usr/share/sbom
 SPDXDIR?=	${SBOMDIR}/spdx-2.2
@@ -34,19 +33,28 @@ SBOM_VERSION?=	${_REVISION}
 SBOM_URL?=	https://www.FreeBSD.org
 SBOM_SOURCE?=	https://cgit.FreeBSD.org/src/tree/${RELDIR}
 
-.  if defined(LIB)
+.  if defined(KMOD)
+SBOMBASE?=	FreeBSD-kernel-
+SBOM_NAME?=	${SBOMBASE}${KMOD}
+SBOM_KIND?=
+SBOMTAGS=	release
+.  elif defined(LIB)
+SBOMBASE?=	FreeBSD-
 SBOM_NAME?=	${SBOMBASE}lib${LIB}
 SBOM_KIND?=
 SBOMTAGS=	package=${PACKAGE:Uutilities},lib
 .  elif defined(SHLIB)
+SBOMBASE?=	FreeBSD-
 SBOM_NAME?=	${SBOMBASE}lib${SHLIB}
 SBOM_KIND?=
 SBOMTAGS=	package=${PACKAGE:Uutilities},lib
 .  elif defined(PROG)
+SBOMBASE?=	FreeBSD-
 SBOM_NAME?=	${SBOMBASE}${PROG}
 SBOM_KIND?=	tool
 SBOMTAGS=	package=${PACKAGE:Uutilities}
 .  elif defined(SCRIPTS) && defined(PACKAGE)
+SBOMBASE?=	FreeBSD-
 SBOM_NAME?=	${SBOMBASE}${PACKAGE}
 SBOM_KIND?=	tool
 SBOMTAGS=	package=${PACKAGE}

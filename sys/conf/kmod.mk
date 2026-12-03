@@ -582,4 +582,5 @@ OPENZFS_CFLAGS=     \
 .include <bsd.dep.mk>
 .include <bsd.clang-analyze.mk>
 .include <bsd.obj.mk>
+.include <bsd.sbom.mk>
 .include "kern.mk"
