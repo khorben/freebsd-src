@@ -18,7 +18,7 @@ SBOMDATA?=	Makefile.sbom
 SBOMDIR?=	/usr/share/sbom
 SPDXDIR?=	${SBOMDIR}/spdx-2.2
 SPDXTOOL?=	spdxtool
-TOOLARGS=
+_TOOLARGS=
 
 # meta-data
 . if exists(${.CURDIR}/${SBOMDATA})
@@ -29,7 +29,7 @@ SBOM_DESC?=	${SBOM_NAME}
 SBOM_LICENSE?=	BSD-2-Clause
 SBOM_LICENSE_FILE?=
 SBOM_MAINTAINER?=
-SBOM_VERSION?=	${_REVISION}
+SBOM_VERSION?=	${_REVISION:R}${EXTRA_REVISION}
 SBOM_URL?=	https://www.FreeBSD.org
 SBOM_SOURCE?=	https://cgit.FreeBSD.org/src/tree/${RELDIR}
 
@@ -37,7 +37,7 @@ SBOM_SOURCE?=	https://cgit.FreeBSD.org/src/tree/${RELDIR}
 SBOMBASE?=	FreeBSD-kernel-
 SBOM_NAME?=	${SBOMBASE}${KMOD}
 SBOM_KIND?=
-SBOMTAGS=	release
+SBOMTAGS=	release -d
 .  elif defined(LIB)
 SBOMBASE?=	FreeBSD-
 SBOM_NAME?=	${SBOMBASE}lib${LIB}
@@ -112,11 +112,12 @@ JSONLDFILE?= ${SBOMFILE:R}.jsonld
 all: ${JSONLDFILE}
 
 ${JSONLDFILE}: ${SBOMFILE}
-	${SPDXTOOL} ${TOOLARGS} ${SBOMFILE} > ${.TARGET}
+	${SPDXTOOL} ${_TOOLARGS} ${SBOMFILE} > ${.TARGET}
 
 afterinstall: jsonldinstall
 .ORDER: realinstall jsonldinstall
 jsonldinstall: .PHONY ${JSONLDFILE}
+	mkdir -p ${DESTDIR}${JSONLDDIR}
 	${INSTALL} ${SBOM_TAG_ARGS} -m 0644 ${JSONLDFILE} \
 		${DESTDIR}${JSONLDDIR}/${JSONLDFILE:T}
 .   endif # !defined(NO_JSONLD_SBOM)
@@ -127,11 +128,12 @@ SPDXFILE?= ${SBOMFILE:R}.spdx
 all: ${SPDXFILE}
 
 ${SPDXFILE}: ${SBOMFILE}
-	${BOMTOOL} ${TOOLARGS} ${SBOMFILE} > ${.TARGET}
+	${BOMTOOL} ${_TOOLARGS} ${SBOMFILE} > ${.TARGET}
 
 afterinstall: spdxinstall
 .ORDER: realinstall spdxinstall
 spdxinstall: .PHONY ${SPDXFILE}
+	mkdir -p ${DESTDIR}${SPDXDIR}
 	${INSTALL} ${SBOM_TAG_ARGS} -m 0644 ${SPDXFILE} \
 		${DESTDIR}${SPDXDIR}/${SPDXFILE:T}
 .   endif # !defined(NO_SPDX_SBOM)
