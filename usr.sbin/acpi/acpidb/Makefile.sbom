@@ -1,4 +1,5 @@
 SBOM_NAME=	${SBOMBASE}${PACKAGE}
+SBOM_VERSION!=	sed -n '/ACPI_CA_VERSION/{s/^.*\#.*define.*ACPI_CA_VERSION.*0x//;p;q;}' ${SRCTOP}/sys/contrib/dev/acpica/include/acpixf.h
 SBOM_DESC=	Advanced Configuration and Power Interface (ACPI) utilities
 SBOM_LICENSE=	BSD-3-Clause AND BSD-2-Clause
-SBOM_COPYRIGHT=	Copyright (c) 1999-2002 Mitsuru IWASAKI <iwasaki@FreeBSD.org>
+SBOM_COPYRIGHT!=sed -n '/Copyright (c) /{s/^.*Copyright (c) /Copyright (c) /;p;q;}' ${SRCTOP}/sys/contrib/dev/acpica/include/acpixf.h
