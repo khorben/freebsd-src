@@ -1,0 +1,4 @@
+SBOM_VERSION!=	sed -n '/"version /{s/^.*"version ([0-9]\\+)";/\\1/;p;q;}' ${SRCTOP}/usr.bin/awk/main.c
+SBOM_DESC=	Pattern-directed scanning and processing language
+SBOM_LICENSE=	SMLNJ
+SBOM_COPYRIGHT!=sed -n '/^Copyright (C)/{;p;q;}' ${SRCTOP}/usr.bin/awk/main.c

@@ -1,0 +1,4 @@
+SBOM_NAME=	${SBOMBASE}${PROGNAME}
+SBOM_VERSION!=	cat contrib/bc/VERSION.txt
+SBOM_DESC=	Implementation of the POSIX bc calculator
+SBOM_COPYRIGHT!=sed -n '/^Copyright (c) /{;p;q;}' ${SRCTOP}/contrib/bc/LICENSE.md
